@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% block head %}
+    <title>{% block title %}{% endblock title %}</title>
+    {% endblock head %}
+    <link rel="stylesheet" type="text/css" href="/static/css/index.css">
+</head>
+
+<body class="flex flex-col justify-between min-h-screen font-sans leading-normal tracking-normal bg-gray-50">
+    <header>
+        <div class="flex justify-between items-center w-full sm:px-2 sm:px-4 mx-auto px-4 py-3 bg-blue-700 shadow-md shadow-blue-500/40">
+            <h1 class="text-3xl font-bold text-white">
+                <a href="/">
+                    Auger@TA Research Group
+                </a>
+            </h1>
+            <div>
+                <img class="h-16 w-auto" src="/static/images/Augerlogo.png" alt="Pierre Auger Logo">
+            </div>
+        </div>
+    </header>
+    <div class="h-16">
+        {% block header %}
+        <nav class="w-full bg-blue-600 shadow-inner h-16 flex">
+            <div class="max-w-7xl mx-auto h-full flex items-center justify-start px-4 space-x-8">
+                <div class="space-x-6 text-lg border-right">
+                    <a href="/" class="{% if current_page == 'home' %}font-bold underline{% else %}hover:underline hover:text-gray-100{% endif %} text-white  transition duration-150">Home</a>
+                    <a href="/pages/monitoring-page" class="{% if current_page == 'monitoring-page' %}font-bold underline{% else %}hover:underline hover:text-gray-100{% endif %} text-white transition duration-150">Monitoring</a>
+                    <a href="/pages/about-page" class="{% if current_page == 'about-page' %}font-bold underline{% else %}hover:underline hover:text-gray-100{% endif %} text-white transition duration-150">About</a>
+                    <!-- Future links -->
+                </div>
+            </div>
+        </nav>
+        {% endblock header %}
+    </div>
+
+    <main class="container flex-1 w-full mx-auto overflow-x-hidden px-4 py-8 bg-white shadow-md rounded-md">
+        {% block content %}{% endblock content %}
+    </main>
+    {% block footer %}
+    <div class="w-full bg-blue-500 text-white text-center py-4">
+        &copy; 2024 by 
+        <a class="underline hover:text-gray-200" href="https://augertaweb.com/">Auger@TA</a>
+    </div>
+    {% endblock footer %}
+</body>
+
+{% block scripts %}
+<script>hljs.highlightAll();</script>
+{% endblock scripts %}
+
+</html>

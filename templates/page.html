@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta_data.title }}{% endblock title %}
+
+{% block content %}
+    <div>
+        <h1 class="text-center text-3xl font-semibold mt-6 mb-4">
+            {{ meta_data.title }}
+        </h1>
+        <hr class="my-4 border-gray-300">
+        <article 
+            id="article-content"
+            class="prose prose-blue max-w-none px-4 md:px-6 text-gray-800"
+        >
+            {{ page | safe }}
+        </article>
+    </div>
+{% endblock content %}
