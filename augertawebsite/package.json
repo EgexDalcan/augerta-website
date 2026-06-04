@@ -6,7 +6,8 @@
   "scripts": {
     "build": "rsbuild build",
     "dev": "rsbuild dev --open",
-    "preview": "rsbuild preview"
+    "preview": "rsbuild preview",
+    "start": "rsbuild start"
   },
   "dependencies": {
     "framer-motion": "^12.34.0",
